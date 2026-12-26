@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+:root {
+  --bg: #F2F4F6;
+  --surface: #E7ECEF;
+  --deep: #DCE5EA;
+  --teal: #1C7896;
+  --teal-light: #2D93B2;
+  --text: #0B1B26;
+  --body: #344957;
+  --muted: #5B7282;
+  --paper: #FFFFFF;
+
+  --background: #F2F4F6;
+  --foreground: #0B1B26;
+  --card: #FFFFFF;
+  --card-foreground: #0B1B26;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1B26;
+  --primary: #1C7896;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E7ECEF;
+  --secondary-foreground: #0B1B26;
+  --muted-surface: #E7ECEF;
+  --muted-foreground: #5B7282;
+  --accent: #DCE5EA;
+  --accent-foreground: #0B1B26;
+  --destructive: #C53D3D;
+  --border: rgba(11, 27, 38, 0.1);
+  --input: rgba(11, 27, 38, 0.18);
+  --ring: #1C7896;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fadeOut: fadeOutLabel 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeOutLabel {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-fadeOut {
+  animation: fadeOutLabel 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: clip;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--body);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(28, 120, 150, 0.18);
+    color: #0B1B26;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeOut {
+    animation: none !important;
+  }
+}
