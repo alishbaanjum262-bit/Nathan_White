@@ -102,13 +102,20 @@ export function Globe({ className = "", reducedMotion = false }: GlobeProps) {
     earthGroup.rotation.y = 0.38;
     scene.add(earthGroup);
 
+    let isDisposed = false;
+    const renderFrame = () => {
+      if (!isDisposed) {
+        renderer.render(scene, camera);
+      }
+    };
+
     const textureLoader = new THREE.TextureLoader();
 
-    const dayTexture = textureLoader.load("/earth-day.jpg");
+    const dayTexture = textureLoader.load("/earth-day.jpg", renderFrame);
     dayTexture.colorSpace = THREE.SRGBColorSpace;
     dayTexture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
 
-    const cloudsTexture = textureLoader.load("/earth-clouds.png");
+    const cloudsTexture = textureLoader.load("/earth-clouds.png", renderFrame);
     cloudsTexture.colorSpace = THREE.SRGBColorSpace;
 
     const earthGeometry = new THREE.SphereGeometry(1, 64, 64);
@@ -145,15 +152,12 @@ export function Globe({ className = "", reducedMotion = false }: GlobeProps) {
       const box = host.getBoundingClientRect();
       const nextSize = Math.max(240, Math.round(box.width || 480));
       renderer.setSize(nextSize, nextSize, false);
+      renderFrame();
     });
     resizeObserver.observe(host);
 
     let rafId: number | null = null;
     let lastTime = performance.now();
-
-    const renderFrame = () => {
-      renderer.render(scene, camera);
-    };
 
     const tick = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
@@ -203,6 +207,7 @@ export function Globe({ className = "", reducedMotion = false }: GlobeProps) {
     }
 
     return () => {
+      isDisposed = true;
       stopLoop();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       resizeObserver.disconnect();
